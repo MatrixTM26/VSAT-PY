@@ -6,9 +6,7 @@ import random
 class RandomGenerator:
     @staticmethod
     def RandomString(Length=10):
-        return "".join(
-            random.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(Length)
-        )
+        return "".join(random.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(Length))
 
     @staticmethod
     def RandomIP():

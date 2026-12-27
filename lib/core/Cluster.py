@@ -11,34 +11,7 @@ class Cluster:
         self.Running = Running
 
     def GetMethodExecutor(self, MethodName):
-        MethodOptions = {
-            "GET": self.Methods.HTTPExecutor,
-            "POST": self.Methods.HTTPExecutor,
-            "PUT": self.Methods.HTTPExecutor,
-            "HEAD": self.Methods.HTTPExecutor,
-            "DELETE": self.Methods.HTTPExecutor,
-            "PATCH": self.Methods.HTTPExecutor,
-            "OPTIONS": self.Methods.HTTPExecutor,
-            "CONNECT": self.Methods.HTTPExecutor,
-            "TRACE": self.Methods.HTTPExecutor,
-            "RANDOM": self.Methods.HTTPExecutor,
-            "SLOWLORIS": self.Methods.SlowlorisExecutor,
-            "SLOWPOST": self.Methods.SlowPostExecutor,
-            "H2GET": self.Methods.H2Executor,
-            "H2POST": self.Methods.H2Executor,
-            "H2PING": self.Methods.H2PingExecutor,
-            "TCP": self.Methods.TCPExecutor,
-            "SYN": self.Methods.SYNExecutor,
-            "ACK": self.Methods.ACKExecutor,
-            "RST": self.Methods.RSTExecutor,
-            "FIN": self.Methods.FINExecutor,
-            "XMAS": self.Methods.XMASExecutor,
-            "UDP": self.Methods.UDPExecutor,
-            "UDPFRAG": self.Methods.UDPFragExecutor,
-            "DNSAMP": self.Methods.DNSAmpExecutor,
-            "NTPAMP": self.Methods.NTPAmpExecutor,
-            "ICMP": self.Methods.ICMPExecutor,
-        }
+        MethodOptions = {"GET": self.Methods.HTTPExecutor, "POST": self.Methods.HTTPExecutor, "PUT": self.Methods.HTTPExecutor, "HEAD": self.Methods.HTTPExecutor, "DELETE": self.Methods.HTTPExecutor, "PATCH": self.Methods.HTTPExecutor, "OPTIONS": self.Methods.HTTPExecutor, "CONNECT": self.Methods.HTTPExecutor, "TRACE": self.Methods.HTTPExecutor, "RANDOM": self.Methods.HTTPExecutor, "SLOWLORIS": self.Methods.SlowlorisExecutor, "SLOWPOST": self.Methods.SlowPostExecutor, "H2GET": self.Methods.H2Executor, "H2POST": self.Methods.H2Executor, "H2PING": self.Methods.H2PingExecutor, "TCP": self.Methods.TCPExecutor, "SYN": self.Methods.SYNExecutor, "ACK": self.Methods.ACKExecutor, "RST": self.Methods.RSTExecutor, "FIN": self.Methods.FINExecutor, "XMAS": self.Methods.XMASExecutor, "UDP": self.Methods.UDPExecutor, "UDPFRAG": self.Methods.UDPFragExecutor, "DNSAMP": self.Methods.DNSAmpExecutor, "NTPAMP": self.Methods.NTPAmpExecutor, "ICMP": self.Methods.ICMPExecutor}
         return MethodOptions.get(MethodName, self.Methods.HTTPExecutor)
 
     def ProcessingTask(self, ProcessID, MethodName):

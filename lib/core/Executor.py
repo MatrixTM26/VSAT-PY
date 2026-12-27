@@ -28,16 +28,7 @@ class Executor:
         self.Port = Config.get("Port")
 
     def StartMonitor(self):
-        Monitor = ProcessMonitor(
-            self.Running,
-            self.RequestsCount,
-            self.BytesSent,
-            self.StatsLock,
-            self.Host,
-            self.Method,
-            self.IP,
-            self.Port,
-        )
+        Monitor = ProcessMonitor(self.Running, self.RequestsCount, self.BytesSent, self.StatsLock, self.Host, self.Method, self.IP, self.Port)
         StatsThread = threading.Thread(target=Monitor.Monitor, daemon=True)
         StatsThread.start()
 
@@ -47,16 +38,12 @@ class Executor:
 
         Processes = []
         for I in range(self.Processes):
-            Process = MP.Process(
-                target=ClusterInstance.ProcessingTask, args=(I, self.Method)
-            )
+            Process = MP.Process(target=ClusterInstance.ProcessingTask, args=(I, self.Method))
             Process.start()
             Processes.append(Process)
             sleep(0.02)
 
-        Logging.Typewriter(
-            f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} CLUSTER: {Color.Orange} {self.Processes * self.Threads} {Color.Orange} THREADS ACTIVE!\n {Color.Reset}"
-        )
+        Logging.Typewriter(f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} CLUSTER: {Color.Orange} {self.Processes * self.Threads} {Color.Orange} THREADS ACTIVE!\n {Color.Reset}")
 
         try:
             sleep(self.Duration)
@@ -81,9 +68,7 @@ class Executor:
             for Future in Futures:
                 Future.result()
 
-            Logging.Typewriter(
-                f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} RUNNING: {Color.Orange} {self.Threads} {Color.Orange} THREADS!\n {Color.Reset}"
-            )
+            Logging.Typewriter(f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} RUNNING: {Color.Orange} {self.Threads} {Color.Orange} THREADS!\n {Color.Reset}")
 
             try:
                 sleep(self.Duration)
@@ -96,9 +81,7 @@ class Executor:
         self.Running.value = 1
 
         Logging.Typewriter(f"\n{Color.DarkGreen} {'=' * 100}")
-        Logging.Typewriter(
-            f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} STARTING ATTACK {Color.Orange} {self.Method} {Color.Reset}"
-        )
+        Logging.Typewriter(f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} STARTING ATTACK {Color.Orange} {self.Method} {Color.Reset}")
         Logging.Typewriter(f"{Color.DarkGreen} {'=' * 100}\n")
 
         self.StartMonitor()
@@ -114,21 +97,11 @@ class Executor:
             FinalCount = self.RequestsCount.value
             FinalBytes = self.BytesSent.value
 
-        Logging.Typewriter(
-            f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} FINAL RESULTS {Color.Reset}"
-        )
+        Logging.Typewriter(f"{Color.Cyan}[{Color.Red} ORBITAL VSAT {Color.Cyan}] {Color.Cyan} FINAL RESULTS {Color.Reset}")
         Logging.Typewriter(f"{Color.DarkGreen} {'=' * 100}")
-        Logging.Typewriter(
-            f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} TOTAL REQUESTS: {Color.White} {FinalCount:,} {Color.Reset}"
-        )
-        Logging.Typewriter(
-            f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} TOTAL SENT: {Color.White} {FinalBytes / 1048576:.2f} {Color.Cyan} MB {Color.Reset}"
-        )
+        Logging.Typewriter(f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} TOTAL REQUESTS: {Color.White} {FinalCount:,} {Color.Reset}")
+        Logging.Typewriter(f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} TOTAL SENT: {Color.White} {FinalBytes / 1048576:.2f} {Color.Cyan} MB {Color.Reset}")
 
         if self.Duration > 0:
-            Logging.Typewriter(
-                f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} AVG RPS: {Color.White} {FinalCount / self.Duration:.0f} {Color.Reset}"
-            )
-            Logging.Typewriter(
-                f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} AVG BANDWIDTH: {Color.White} {(FinalBytes * 8) / (self.Duration * 1048576):.2f} {Color.Cyan} Mbps {Color.Reset}"
-            )
+            Logging.Typewriter(f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} AVG RPS: {Color.White} {FinalCount / self.Duration:.0f} {Color.Reset}")
+            Logging.Typewriter(f"{Color.White}[{Color.Cyan} INFO {Color.White}] {Color.Cyan} AVG BANDWIDTH: {Color.White} {(FinalBytes * 8) / (self.Duration * 1048576):.2f} {Color.Cyan} Mbps {Color.Reset}")
